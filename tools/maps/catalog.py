@@ -8,7 +8,6 @@ Format: docs/architecture/map-distribution.md
 import datetime, hashlib, json, pathlib, re, sys
 
 REPO = "https://github.com/FAKKIUZ/openvelo-maps/releases/download"
-COUNTRY = "europe/italy"
 # countries small enough (under about 300 MB) to be one map: europe/<id>/<id>.map
 COUNTRIES = {
     "albania": "Albania", "andorra": "Andorra", "cyprus": "Cipro", "estonia": "Estonia", "kosovo": "Kosovo",
@@ -23,6 +22,9 @@ REGIONS = {
     "puglia": "Puglia", "sardegna": "Sardegna", "sicilia": "Sicilia", "toscana": "Toscana",
     "trentino-alto-adige": "Trentino-Alto Adige", "umbria": "Umbria", "valle-d-aosta": "Valle d'Aosta", "veneto": "Veneto",
 }
+SWISS = {"aargau": "Aargau", "appenzell-ausserrhoden": "Appenzell Ausserrhoden", "appenzell-innerrhoden": "Appenzell Innerrhoden", "basel-landschaft": "Basel-Landschaft", "basel-stadt": "Basel-Stadt", "bern": "Bern", "fribourg": "Fribourg", "geneva": "Geneva", "glarus": "Glarus", "grisons": "Graubunden", "jura": "Jura", "lucerne": "Lucerne", "neuchatel": "Neuchatel", "nidwalden": "Nidwalden", "obwalden": "Obwalden", "saint-gallen": "St. Gallen", "schaffhausen": "Schaffhausen", "schwyz": "Schwyz", "solothurn": "Solothurn", "thurgau": "Thurgau", "ticino": "Ticino", "uri": "Uri", "valais": "Valais", "vaud": "Vaud", "zug": "Zug", "zurich": "Zurich"}
+# countries published in regions: europe/<country>/<region>/<region>.map
+BY_REGION = {"italy": REGIONS, "switzerland": SWISS}
 
 
 def entry(path):
@@ -50,11 +52,11 @@ def build(root, tag, date):
     for c in sorted(p for p in europe.iterdir() if p.is_dir()):
         if c.name in COUNTRIES:
             area(c, COUNTRIES[c.name])
-        elif f"europe/{c.name}" == COUNTRY:
+        elif c.name in BY_REGION:
             for d in sorted(p for p in c.iterdir() if p.is_dir()):
-                if d.name not in REGIONS:
+                if d.name not in BY_REGION[c.name]:
                     sys.exit(f"unknown region folder: {d.name}")
-                area(d, REGIONS[d.name])
+                area(d, BY_REGION[c.name][d.name])
         else:
             sys.exit(f"unknown country folder: {c.name}")
     if not regions:

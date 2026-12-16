@@ -78,7 +78,7 @@ folder	extract-url	south	west	north	east
 - `extract-url`: an `.osm.pbf` that contains the whole region, for example from [download.openstreetmap.fr](https://download.openstreetmap.fr/extracts/).
 - `south west north east`: bounding box in decimal degrees.
 
-Town files are currently produced only for `europe/italy/*`.
+A new country also needs its region names in [`tools/maps/catalog.py`](tools/maps/catalog.py) and its line in the town files step of [`make_area.sh`](make_area.sh).
 
 ## Build and publish
 

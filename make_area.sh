@@ -24,7 +24,7 @@ time "$osmosis" --rb file="$work/in.pbf" --bounding-box top="$n" left="$w" botto
 time python3 -B -I tools/gen_roads.py "$work/roads.osm" "$out/$folder/$id.ovroads"
 rm "$work/roads.osm"
 echo "::endgroup::"
-case $folder in europe/italy/*)
+case $folder in europe/italy/*|europe/switzerland/*)
   echo "::group::town names"
   "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=8 \
     --used-way --used-node --wx "$work/towns.osm"
