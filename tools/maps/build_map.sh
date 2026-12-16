@@ -16,9 +16,11 @@ out=${OUT:-./out}
 [ -f "$in" ] && [ -x "$osmosis" ] && [ -f "$tags" ] || { echo "missing input, osmosis or style" >&2; exit 1; }
 mkdir -p "$out"
 tmp=$out/$name.map.part
-# a way is kept whole if it touches the box, so tiles overlap a little at the edges
+# a way is kept whole if it touches the box, so tiles overlap a little at the edges.
+# Roads not built yet are dropped here: with bicycle=designated they would be drawn as cycle paths.
 JAVACMD_OPTIONS="${JAVACMD_OPTIONS:--Xmx3g}" "$osmosis" \
   --rb file="$in" \
+  --tf reject-ways highway=construction,proposed \
   --bounding-box top="$n" left="$w" bottom="$s" right="$e" completeWays=yes \
   --mw file="$tmp" type=hd bbox="$s,$w,$n,$e" \
        zoom-interval-conf=5,0,7,10,8,11,14,12,21 \
