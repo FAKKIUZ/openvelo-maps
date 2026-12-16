@@ -91,7 +91,7 @@ You need Bash, curl, Python 3, a JVM, [Osmosis](https://github.com/openstreetmap
 
 3. Copy the folder from `out/` to `openvelo/maps/` on the device, as described in [Install](#install).
 
-Large regions need a lot of memory: the script gives Java 10 GB unless you set `JAVACMD_OPTIONS`. Town files are produced only for the countries listed in the town names step of `make_area.sh`, and the firmware does not load a `.ovtowns` larger than 2 MB: split a big country into regions.
+Large regions need a lot of memory: the script gives Java 10 GB unless you set `JAVACMD_OPTIONS`. Town files are produced only for the countries listed in the town names step of `make_area.sh`. Firmware builds older than December 2026 do not load a `.ovtowns` larger than 2 MB.
 
 ## License
 

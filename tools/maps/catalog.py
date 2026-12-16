@@ -22,7 +22,7 @@ REGIONS = {
     "puglia": "Puglia", "sardegna": "Sardegna", "sicilia": "Sicilia", "toscana": "Toscana",
     "trentino-alto-adige": "Trentino-Alto Adige", "umbria": "Umbria", "valle-d-aosta": "Valle d'Aosta", "veneto": "Veneto",
 }
-SWISS = {"aargau": "Aargau", "appenzell-ausserrhoden": "Appenzell Ausserrhoden", "appenzell-innerrhoden": "Appenzell Innerrhoden", "basel-landschaft": "Basel-Landschaft", "basel-stadt": "Basel-Stadt", "bern": "Bern", "fribourg": "Fribourg", "geneva": "Geneva", "glarus": "Glarus", "grisons": "Graubunden", "jura": "Jura", "lucerne": "Lucerne", "neuchatel": "Neuchatel", "nidwalden": "Nidwalden", "obwalden": "Obwalden", "saint-gallen": "St. Gallen", "schaffhausen": "Schaffhausen", "schwyz": "Schwyz", "solothurn": "Solothurn", "thurgau": "Thurgau", "ticino": "Ticino", "uri": "Uri", "valais": "Valais", "vaud": "Vaud", "zug": "Zug", "zurich": "Zurich"}
+SWISS = {"switzerland": "Switzerland"}
 # countries published in regions: europe/<country>/<region>/<region>.map
 BY_REGION = {"italy": REGIONS, "switzerland": SWISS}
 
