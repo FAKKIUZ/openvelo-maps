@@ -133,3 +133,20 @@ jobs:
           else
             gh release create index "$idx" --latest=false --title "Map index" --notes "Where the device finds the catalog of each country."
           fi
+      - name: Check out the default branch for the download pages
+        if: inputs.publish
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          path: site
+      - name: Update the download pages
+        if: inputs.publish
+        working-directory: site
+        run: |
+          python3 -B -I tools/maps/pages.py "$RUNNER_TEMP/index/index.json" .
+          git add README.md countries
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -m "Update the download pages for $COUNTRY ($TAG)"
+          git pull --rebase
+          git push
