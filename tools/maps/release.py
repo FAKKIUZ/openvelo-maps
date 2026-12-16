@@ -8,7 +8,9 @@ Format: docs/architecture/map-distribution.md. Downloads and uploads nothing.
 import datetime, hashlib, json, pathlib, re, sys
 
 REPO = "https://github.com/FAKKIUZ/openvelo-maps/releases/download"
-MAGIC = {".map": b"mapsforge binary OSM", ".ovtowns": b"OVTN"}
+MAGIC = {".map": b"mapsforge binary OSM", ".ovroads": b"OVRD\x01\x00", ".ovtowns": b"OVTN"}
+# smaller than this is a broken build, also the first time, when there is nothing to compare with
+FLOOR = {".map": 500_000, ".ovroads": 200_000, ".ovtowns": 5_000}
 LIMIT = {".ovtowns": 2 << 20}   # ov_townsign.c MAX_BYTES
 MIN_OF_BEFORE = 0.7             # a file this much smaller than last time is a broken build
 
@@ -37,6 +39,8 @@ def check(root, previous):
                 bad.append(f"{f['name']}: wrong header")
             if size > LIMIT.get(kind, 2**31 - 1):
                 bad.append(f"{f['name']}: {size} bytes, over the limit")
+            if size < FLOOR.get(kind, 0):
+                bad.append(f"{f['name']}: only {size} bytes")
             if size < MIN_OF_BEFORE * before.get(f["name"], 0):
                 bad.append(f"{f['name']}: {size} bytes, was {before[f['name']]}")
     for name in sorted(set(before) - names):
