@@ -1,0 +1,3 @@
+# One line per downloadable map: folder under openvelo/maps/, source extract, south west north east.
+# A new country or region is a new line here.
+europe/italy/lombardia	https://download.geofabrik.de/europe/italy/nord-ovest-latest.osm.pbf	44.68	8.49	46.64	11.43

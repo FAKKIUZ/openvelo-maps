@@ -1,0 +1,35 @@
+#!/usr/bin/env bash
+# Builds <out>/<folder>/<id>.map and .ovroads for one line of areas.tsv (plus comuni.ovtowns for Italy, from the same extract).
+# Usage: ./make_area.sh <id> <out-dir>      SPDX-License-Identifier: GPL-3.0-or-later
+set -euo pipefail
+id=$1 out=$2
+line=$(awk -F'\t' -v id="$id" '$1 !~ /^#/ { n = split($1, p, "/"); if (p[n] == id) print }' areas.tsv)
+[ -n "$line" ] || { echo "no area '$id' in areas.tsv" >&2; exit 1; }
+IFS=$'\t' read -r folder url s w n e <<< "$line"
+work=$(mktemp -d)
+trap 'rm -rf "$work"' EXIT
+mkdir -p "$out/$folder"
+osmosis=$OSMOSIS_HOME/bin/osmosis
+export JAVACMD_OPTIONS="${JAVACMD_OPTIONS:--Xmx10g}"
+echo "::group::download extract"
+curl -fsSL --retry 5 -o "$work/in.pbf" "$url"
+ls -l "$work/in.pbf"
+echo "::endgroup::"
+echo "::group::map"
+time OUT="$out/$folder" tools/maps/build_map.sh "$work/in.pbf" "$id" "$s" "$w" "$n" "$e"
+echo "::endgroup::"
+echo "::group::roads"
+time "$osmosis" --rb file="$work/in.pbf" --bounding-box top="$n" left="$w" bottom="$s" right="$e" completeWays=yes \
+  --tf accept-ways 'highway=*' --tf reject-relations --used-node --wx "$work/roads.osm"
+time python3 -B -I tools/gen_roads.py "$work/roads.osm" "$out/$folder/$id.ovroads"
+rm "$work/roads.osm"
+echo "::endgroup::"
+case $folder in europe/italy/*)
+  echo "::group::town names"
+  # TODO before the monthly run: all five Italian extracts, not only the one of this region
+  "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=8 \
+    --used-way --used-node --wx "$work/towns.osm"
+  time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/europe/italy/comuni.ovtowns" 35 6 48 19
+  echo "::endgroup::";;
+esac
+find "$out" -type f -printf '%s  %p\n'

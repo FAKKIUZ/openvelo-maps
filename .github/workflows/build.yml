@@ -1,0 +1,46 @@
+name: Build one map
+on:
+  workflow_dispatch:
+    inputs:
+      area:
+        description: Area id from areas.tsv
+        required: true
+        default: lombardia
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: Get Osmosis 0.49.2 and mapsforge-map-writer 0.25.0
+        run: |
+          mkdir -p "$RUNNER_TEMP/osmosis" "$HOME/.openstreetmap/osmosis/plugins"
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/osmosis.tar" https://github.com/openstreetmap/osmosis/releases/download/0.49.2/osmosis-0.49.2.tar
+          curl -fsSL --retry 5 -o "$HOME/.openstreetmap/osmosis/plugins/writer.jar" https://repo1.maven.org/maven2/org/mapsforge/mapsforge-map-writer/0.25.0/mapsforge-map-writer-0.25.0-jar-with-dependencies.jar
+          sha256sum -c <<EOF
+          2a23a7bf7499a0727ae6987cf66fcafc03b37379dc02177c730f352bd67a0b97  $RUNNER_TEMP/osmosis.tar
+          c132d97d492707b30f2bf0c594ce9009eac9a8bde4e6be8ad97a005a506f4b68  $HOME/.openstreetmap/osmosis/plugins/writer.jar
+          EOF
+          tar -xf "$RUNNER_TEMP/osmosis.tar" -C "$RUNNER_TEMP/osmosis"
+          bin=$(find "$RUNNER_TEMP/osmosis" -path '*/bin/osmosis' -type f | head -1)
+          chmod +x "$bin"
+          echo "OSMOSIS_HOME=$(dirname "$(dirname "$bin")")" >> "$GITHUB_ENV"
+      - name: Build
+        env:
+          AREA: ${{ inputs.area }}
+        run: ./make_area.sh "$AREA" "$RUNNER_TEMP/out"
+      - name: Catalog
+        env:
+          TAG: draft-${{ github.run_number }}
+        run: python3 -B -I tools/maps/catalog.py "$RUNNER_TEMP/out" "$TAG" "$(date -u +%F)"
+      - name: Draft release (not public until published by hand)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: draft-${{ github.run_number }}
+          AREA: ${{ inputs.area }}
+        run: |
+          mapfile -t files < <(find "$RUNNER_TEMP/out" -type f \( -name '*.map' -o -name '*.ovroads' -o -name '*.ovtowns' -o -name catalog.json \))
+          gh release create "$TAG" "${files[@]}" --draft --title "Draft: $AREA" \
+            --notes "Map data (c) OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright"
