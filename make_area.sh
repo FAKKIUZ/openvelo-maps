@@ -12,7 +12,7 @@ mkdir -p "$out/$folder"
 osmosis=$OSMOSIS_HOME/bin/osmosis
 export JAVACMD_OPTIONS="${JAVACMD_OPTIONS:--Xmx10g}"
 echo "::group::download extract"
-curl -fsSL --retry 5 -o "$work/in.pbf" "$url"
+curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 --connect-timeout 30 -o "$work/in.pbf" "$url"
 ls -l "$work/in.pbf"
 echo "::endgroup::"
 echo "::group::map"
