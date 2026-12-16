@@ -1,0 +1,64 @@
+name: Refresh maps
+# On the 1st of every month rebuilds and publishes the countries of that month's continents, one country at a time:
+# Europe in January, April, July, October; Asia and Oceania the month after; the Americas and Africa the month after that.
+on:
+  schedule:
+    - cron: "17 3 1 * *"
+  workflow_dispatch:
+    inputs:
+      month:
+        description: Month to run as, 1-12 (empty = today)
+        required: false
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: maps-refresh
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 355
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      MONTH: ${{ inputs.month }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Keep the schedule alive
+        # GitHub turns scheduled workflows off after 60 days without a commit
+        run: |
+          date -u +%F > .github/last-refresh
+          git add .github/last-refresh
+          git diff --cached --quiet && exit 0
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m "Scheduled refresh $(date -u +%F)"
+          git push
+      - name: Rebuild this month's countries
+        run: |
+          m=${MONTH:-$(date -u +%-m)}
+          [[ $m =~ ^([1-9]|1[0-2])$ ]] || { echo "bad month"; exit 1; }
+          case $((m % 3)) in
+            1) continents="europe" ;;
+            2) continents="asia australia-oceania" ;;
+            0) continents="north-america central-america south-america africa" ;;
+          esac
+          gh release download index -p index.json -D "$RUNNER_TEMP"
+          countries=$(jq -r --arg c "$continents" '.countries[].path | select((split("/")[0]) as $p | ($c | split(" ") | index($p)))' "$RUNNER_TEMP/index.json")
+          [ -n "$countries" ] || { echo "no countries for: $continents"; exit 0; }
+          failed=""
+          for country in $countries; do
+            echo "::group::$country"
+            last=$(gh run list -w build.yml -e workflow_dispatch -L 1 --json databaseId -q '.[0].databaseId // 0')
+            gh workflow run build.yml -f country="$country" -f areas=all -f publish=true
+            id=""
+            for _ in $(seq 30); do
+              sleep 10
+              id=$(gh run list -w build.yml -e workflow_dispatch -L 1 --json databaseId -q ".[0] | select(.databaseId > $last) | .databaseId")
+              [ -n "$id" ] && break
+            done
+            if [ -z "$id" ] || ! gh run watch "$id" --interval 120 --exit-status > /dev/null; then
+              echo "::error::$country did not publish (run ${id:-not started})"
+              failed="$failed $country"
+            fi
+            echo "::endgroup::"
+          done
+          [ -z "$failed" ] || { echo "failed:$failed"; exit 1; }
