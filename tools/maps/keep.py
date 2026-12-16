@@ -14,7 +14,7 @@ for region in catalog["regions"]:
     if not re.fullmatch(r"[a-z0-9-]+(/[a-z0-9-]+){1,2}", folder):
         sys.exit(f"bad path: {folder}")
     for f in region["files"]:
-        if not re.fullmatch(r"[a-z0-9-]+\.(map|ovroads)", f["name"]):
+        if not re.fullmatch(r"[a-z0-9-]+\.(map|ovroads|ovtowns)", f["name"]):
             sys.exit(f"bad name: {f['name']}")
         path = root / folder / f["name"]
         if check:

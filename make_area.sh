@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Builds <out>/<folder>/<id>.map and .ovroads for one line of areas.tsv (plus comuni.ovtowns for Italy, from the same extract).
+# Builds <out>/<folder>/<id>.map and .ovroads for one line of areas.tsv and .ovtowns (town borders), all from the same extract.
 # Usage: ./make_area.sh <id> <out-dir>      SPDX-License-Identifier: GPL-3.0-or-later
 set -euo pipefail
 id=$1 out=$2
@@ -26,10 +26,9 @@ rm "$work/roads.osm"
 echo "::endgroup::"
 case $folder in europe/italy/*)
   echo "::group::town names"
-  # TODO before the monthly run: all five Italian extracts, not only the one of this region
   "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=8 \
     --used-way --used-node --wx "$work/towns.osm"
-  time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/europe/italy/comuni.ovtowns" 35 6 48 19
+  time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/$folder/$id.ovtowns" "$s" "$w" "$n" "$e"
   echo "::endgroup::";;
 esac
 find "$out" -type f -printf '%s  %p\n'

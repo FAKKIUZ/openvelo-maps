@@ -1,17 +1,52 @@
-name: Build one map
+name: Build maps
+# Builds the given areas of one country, 4 at a time, checks them and makes one release for the country.
+# publish: the release goes public and the index (release "index", index.json) points at it. Otherwise it stays a draft.
 on:
   workflow_dispatch:
     inputs:
-      area:
-        description: Area id from areas.tsv
+      country:
+        description: Country folder
+        required: true
+        default: europe/italy
+      areas:
+        description: Area ids from areas.tsv, separated by spaces, or "all"
         required: true
         default: lombardia
+      publish:
+        description: Publish if the checks pass
+        type: boolean
+        default: false
 permissions:
   contents: write
+concurrency:
+  group: maps-release
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      areas: ${{ steps.list.outputs.areas }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: list
+        env:
+          COUNTRY: ${{ inputs.country }}
+          AREAS: ${{ inputs.areas }}
+        run: |
+          [[ $COUNTRY =~ ^[a-z-]+/[a-z-]+$ ]] || { echo "bad country"; exit 1; }
+          known=$(awk -F'\t' -v c="$COUNTRY/" '$1 !~ /^#/ && index($1, c) == 1 { print substr($1, length(c) + 1) }' areas.tsv)
+          [ -n "$known" ] || { echo "no areas for $COUNTRY in areas.tsv"; exit 1; }
+          [ "$AREAS" = all ] && want=$known || want=$(tr -s ' ' '\n' <<< "$AREAS" | grep .)
+          for a in $want; do grep -qxF -- "$a" <<< "$known" || { echo "unknown area: $a"; exit 1; }; done
+          echo "areas=$(jq -Rcn '[inputs]' <<< "$want")" >> "$GITHUB_OUTPUT"
   build:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      max-parallel: 4
+      matrix:
+        area: ${{ fromJSON(needs.plan.outputs.areas) }}
     steps:
       - uses: actions/checkout@v4
       - name: Get Osmosis 0.49.2 and mapsforge-map-writer 0.25.0
@@ -32,34 +67,69 @@ jobs:
           echo "OSMOSIS_HOME=$(dirname "$(dirname "$bin")")" >> "$GITHUB_ENV"
       - name: Build
         env:
-          AREA: ${{ inputs.area }}
+          AREA: ${{ matrix.area }}
         run: ./make_area.sh "$AREA" "$RUNNER_TEMP/out"
-      - name: Keep the areas already published
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: area-${{ matrix.area }}
+          path: ${{ runner.temp }}/out
+          retention-days: 3
+          compression-level: 0
+  release:
+    needs: build
+    runs-on: ubuntu-24.04
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COUNTRY: ${{ inputs.country }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: area-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/out
+      - name: Keep the areas of this country that were not rebuilt
         run: |
           out="$RUNNER_TEMP/out"
-          latest=$(gh release list --exclude-drafts --exclude-pre-releases --json tagName,isLatest -q '.[] | select(.isLatest) | .tagName')
-          [ -n "$latest" ] || { echo "no published maps yet"; exit 0; }
-          gh release download "$latest" -p catalog.json -O "$RUNNER_TEMP/previous.json"
+          idx="$RUNNER_TEMP/index"
+          mkdir -p "$idx"
+          tags=$(gh release list --limit 1000 --json tagName -q '.[].tagName')
+          if grep -qx index <<< "$tags"; then gh release download index -p index.json -D "$idx"; fi
+          url=""
+          [ -f "$idx/index.json" ] && url=$(jq -r --arg c "$COUNTRY" '.countries[] | select(.path == $c) | .catalog' "$idx/index.json")
+          [ -n "$url" ] || { echo "first release of $COUNTRY"; exit 0; }
+          prev=$(basename "$(dirname "$url")")
+          gh release download "$prev" -p catalog.json -O "$RUNNER_TEMP/previous.json"
           list=$(python3 -B -I tools/maps/keep.py "$RUNNER_TEMP/previous.json" "$out")
           [ -n "$list" ] || exit 0
           while read -r folder name; do
             mkdir -p "$out/$folder"
             touch "$out/$folder/.kept"
-            gh release download "$latest" -p "$name" -D "$out/$folder"
+            gh release download "$prev" -p "$name" -D "$out/$folder"
           done <<< "$list"
           python3 -B -I tools/maps/keep.py "$RUNNER_TEMP/previous.json" "$out" --check
-      - name: Catalog
-        env:
-          TAG: draft-${{ github.run_number }}
-        run: python3 -B -I tools/maps/catalog.py "$RUNNER_TEMP/out" "$TAG" "$(date -u +%F)"
-      - name: Draft release (not public until published by hand)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          TAG: draft-${{ github.run_number }}
-          AREA: ${{ inputs.area }}
+      - name: Catalog and checks
+        run: |
+          echo "TAG=${COUNTRY/\//-}-$GITHUB_RUN_NUMBER" >> "$GITHUB_ENV"
+          echo "DATE=$(date -u +%F)" >> "$GITHUB_ENV"
+          python3 -B -I tools/maps/catalog.py "$RUNNER_TEMP/out" "${COUNTRY/\//-}-$GITHUB_RUN_NUMBER" "$(date -u +%F)"
+          prev=""
+          [ -f "$RUNNER_TEMP/previous.json" ] && prev="$RUNNER_TEMP/previous.json"
+          python3 -B -I tools/maps/release.py check "$RUNNER_TEMP/out" $prev
+      - name: Draft release
         run: |
           mapfile -t files < <(find "$RUNNER_TEMP/out" -type f \( -name '*.map' -o -name '*.ovroads' -o -name '*.ovtowns' -o -name catalog.json \))
-          gh release create "$TAG" "${files[@]}" --draft --title "Draft: $AREA" \
+          gh release create "$TAG" "${files[@]}" --draft --latest=false --title "$COUNTRY $DATE" \
             --notes "Map data (c) OpenStreetMap contributors, ODbL: https://www.openstreetmap.org/copyright"
+      - name: Publish and point the index at it
+        if: inputs.publish
+        run: |
+          gh release edit "$TAG" --draft=false --latest=false
+          idx="$RUNNER_TEMP/index/index.json"
+          python3 -B -I tools/maps/release.py index "$idx" "$COUNTRY" "$TAG" "$DATE"
+          if gh release view index >/dev/null 2>&1; then
+            gh release upload index "$idx" --clobber
+          else
+            gh release create index "$idx" --latest=false --title "Map index" --notes "Where the device finds the catalog of each country."
+          fi

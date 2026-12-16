@@ -15,7 +15,7 @@ COUNTRIES = {
     "latvia": "Lettonia", "liechtenstein": "Liechtenstein", "luxembourg": "Lussemburgo", "malta": "Malta",
     "moldova": "Moldavia", "montenegro": "Montenegro", "north-macedonia": "Macedonia del Nord", "slovenia": "Slovenia",
 }
-SHARED = "comuni.ovtowns"
+KINDS = ("map", "ovroads", "ovtowns")   # the files of one area, all named after it
 REGIONS = {
     "abruzzo": "Abruzzo", "basilicata": "Basilicata", "calabria": "Calabria", "campania": "Campania",
     "emilia-romagna": "Emilia-Romagna", "friuli-venezia-giulia": "Friuli-Venezia Giulia", "lazio": "Lazio",
@@ -37,12 +37,12 @@ def build(root, tag, date):
     if not re.fullmatch(r"[a-z0-9][a-z0-9.-]*", tag):
         sys.exit(f"bad tag: {tag}")
     datetime.date.fromisoformat(date)
-    regions, shared = [], []
+    regions = []
 
     def area(d, name):
         rel = d.relative_to(root).as_posix()
         regions.append({"id": d.name, "name": name, "path": rel,
-                        "files": [entry(d / f"{d.name}.map"), entry(d / f"{d.name}.ovroads")]})
+                        "files": [entry(d / f"{d.name}.{k}") for k in KINDS]})
 
     europe = root / "europe"
     if not europe.is_dir():
@@ -55,13 +55,12 @@ def build(root, tag, date):
                 if d.name not in REGIONS:
                     sys.exit(f"unknown region folder: {d.name}")
                 area(d, REGIONS[d.name])
-            shared.append({"path": COUNTRY, "files": [entry(c / SHARED)]})
         else:
             sys.exit(f"unknown country folder: {c.name}")
     if not regions:
         sys.exit("no region folders")
     return {"version": 1, "date": date, "base": f"{REPO}/{tag}/",
-            "shared": shared, "regions": regions}
+            "regions": regions}
 
 
 if __name__ == "__main__":
