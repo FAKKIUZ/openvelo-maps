@@ -11,7 +11,7 @@ REPO = "https://github.com/FAKKIUZ/openvelo-maps/releases/download"
 # countries small enough (under about 300 MB) to be one map: europe/<id>/<id>.map
 COUNTRIES = {
     "albania": "Albania", "andorra": "Andorra", "cyprus": "Cipro", "estonia": "Estonia", "kosovo": "Kosovo",
-    "latvia": "Lettonia", "liechtenstein": "Liechtenstein", "luxembourg": "Lussemburgo", "malta": "Malta",
+    "latvia": "Lettonia", "liechtenstein": "Liechtenstein", "malta": "Malta",
     "moldova": "Moldavia", "montenegro": "Montenegro", "north-macedonia": "Macedonia del Nord", "slovenia": "Slovenia",
 }
 KINDS = ("map", "ovroads", "ovtowns")   # the files of one area, all named after it
@@ -24,7 +24,37 @@ REGIONS = {
 }
 SWISS = {"switzerland": "Switzerland"}
 # countries published in regions: europe/<country>/<region>/<region>.map
-BY_REGION = {"italy": REGIONS, "switzerland": SWISS}
+# countries published as one area: europe/<id>/<id>/<id>.map (like Switzerland)
+ONE_AREA = {
+    "austria": "Austria", "belgium": "Belgio", "czech-republic": "Cechia", "denmark": "Danimarca", "finland": "Finlandia",
+    "luxembourg": "Lussemburgo", "netherlands": "Paesi Bassi", "norway": "Norvegia", "portugal": "Portogallo",
+    "slovakia": "Slovacchia", "sweden": "Svezia", "turkey": "Turchia", "united-kingdom": "Regno Unito",
+}
+FRANCE = {
+    "alsace": "Alsace", "aquitaine": "Aquitaine", "auvergne": "Auvergne", "basse-normandie": "Basse-Normandie",
+    "bourgogne": "Bourgogne", "bretagne": "Bretagne", "centre": "Centre", "champagne-ardenne": "Champagne-Ardenne",
+    "corse": "Corse", "franche-comte": "Franche-Comte", "haute-normandie": "Haute-Normandie", "ile-de-france": "Ile-de-France",
+    "languedoc-roussillon": "Languedoc-Roussillon", "limousin": "Limousin", "lorraine": "Lorraine",
+    "midi-pyrenees": "Midi-Pyrenees", "nord-pas-de-calais": "Nord-Pas-de-Calais", "pays-de-la-loire": "Pays de la Loire",
+    "picardie": "Picardie", "poitou-charentes": "Poitou-Charentes",
+    "provence-alpes-cote-d-azur": "Provence-Alpes-Cote d'Azur", "rhone-alpes": "Rhone-Alpes",
+}
+SPAIN = {
+    "andalucia": "Andalucia", "aragon": "Aragon", "asturias": "Asturias", "cantabria": "Cantabria",
+    "castilla-la-mancha": "Castilla-La Mancha", "castilla-y-leon": "Castilla y Leon", "catalunya": "Catalunya",
+    "comunidad-de-madrid": "Comunidad de Madrid", "comunidad-foral-de-navarra": "Navarra",
+    "comunitat-valenciana": "Comunitat Valenciana", "euskadi": "Euskadi", "extremadura": "Extremadura", "galicia": "Galicia",
+    "illes-balears": "Illes Balears", "la-rioja": "La Rioja", "region-de-murcia": "Region de Murcia",
+}
+POLAND = {
+    "dolnoslaskie": "Dolnoslaskie", "kujawsko-pomorskie": "Kujawsko-Pomorskie", "lodzkie": "Lodzkie", "lubelskie": "Lubelskie",
+    "lubuskie": "Lubuskie", "malopolskie": "Malopolskie", "mazowieckie": "Mazowieckie", "opolskie": "Opolskie",
+    "podkarpackie": "Podkarpackie", "podlaskie": "Podlaskie", "pomorskie": "Pomorskie", "slaskie": "Slaskie",
+    "swietokrzyskie": "Swietokrzyskie", "warminsko-mazurskie": "Warminsko-Mazurskie", "wielkopolskie": "Wielkopolskie",
+    "zachodniopomorskie": "Zachodniopomorskie",
+}
+BY_REGION = {"italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
+             **{c: {c: n} for c, n in ONE_AREA.items()}}
 
 
 def entry(path):
