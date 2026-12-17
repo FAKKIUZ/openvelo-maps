@@ -15,6 +15,7 @@ Pick your country, then your region.
 |---|---:|---|
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
+| [Slovakia](countries/europe/slovakia.md) | 1 | 2026-12-17 |
 | [Switzerland](countries/europe/switzerland.md) | 1 | 2026-12-16 |
 
 <!-- countries:end -->
