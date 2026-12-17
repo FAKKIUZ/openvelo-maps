@@ -57,7 +57,7 @@ openvelo/
 
 `Settings > Map > Manage maps` downloads a region without a computer and checks every file against its SHA-256.
 
-> This screen is new and has not been tested on the device over a real Wi-Fi network yet. Use USB if it does not work for you.
+The screen has been used on the device over a real Wi-Fi network; if it fails for you, use USB.
 
 ## Update or remove
 
@@ -92,7 +92,7 @@ You need Bash, curl, Python 3, a JVM, [Osmosis](https://github.com/openstreetmap
 
 3. Copy the folder from `out/` to `openvelo/maps/` on the device, as described in [Install](#install).
 
-Large regions need a lot of memory: the script gives Java 10 GB unless you set `JAVACMD_OPTIONS`. Town files are produced only for the countries listed in the town names step of `make_area.sh`. Firmware builds older than December 2026 do not load a `.ovtowns` larger than 2 MB.
+Large regions need a lot of memory: the script gives Java 10 GB unless you set `JAVACMD_OPTIONS`. Town files are produced only for the countries listed in the town names step of `make_area.sh`, which also holds the OSM `admin_level` of the municipalities for each country; add your country there. Firmware builds older than December 2026 do not load a `.ovtowns` larger than 2 MB.
 
 ## License
 

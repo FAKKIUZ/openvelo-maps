@@ -24,11 +24,18 @@ time "$osmosis" --rb file="$work/in.pbf" --bounding-box top="$n" left="$w" botto
 time python3 -B -I tools/gen_roads.py "$work/roads.osm" "$out/$folder/$id.ovroads"
 rm "$work/roads.osm"
 echo "::endgroup::"
-case $folder in europe/italy/*|europe/switzerland/*)
-  echo "::group::town names"
-  "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=8 \
-    --used-way --used-node --wx "$work/towns.osm"
-  time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/$folder/$id.ovtowns" "$s" "$w" "$n" "$e"
-  echo "::endgroup::";;
+# OSM admin_level of the municipalities, per country (the level that holds the town names differs); unlisted countries get no town file
+case $folder in
+  europe/italy/*|europe/switzerland/*|europe/austria/*|europe/belgium/*|europe/czech-republic/*|europe/finland/*|europe/france/*|europe/luxembourg/*|europe/slovakia/*|europe/spain/*|europe/portugal/*|europe/netherlands/*|europe/united-kingdom/*|europe/germany/*) level=8;;
+  europe/denmark/*|europe/norway/*|europe/sweden/*|europe/poland/*) level=7;;
+  europe/turkey/*) level=6;;
+  *) level="";;
 esac
+if [ -n "$level" ]; then
+  echo "::group::town names"
+  "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
+    --used-way --used-node --wx "$work/towns.osm"
+  time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/$folder/$id.ovtowns" "$s" "$w" "$n" "$e" "$level"
+  echo "::endgroup::"
+fi
 find "$out" -type f -printf '%s  %p\n'

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""OSM XML with admin_level=8 relations (and their ways and nodes) -> .ovtowns file.
+"""OSM XML with admin_level=LEVEL (default 8) relations (and their ways and nodes) -> .ovtowns file.
 
-Usage: ovtowns.py IN.osm OUT.ovtowns SOUTH WEST NORTH EAST
+Usage: ovtowns.py IN.osm OUT.ovtowns SOUTH WEST NORTH EAST [LEVEL]
 Format, little endian: "OVTN", u16 version=1, u16 towns; per town: i32 south, west, north, east (microdegrees),
 char name[40] (ASCII, NUL padded), u16 rings; per ring: u16 points, then points x (i32 lat, i32 lon).
 Holes are just more rings (even-odd rule). Data (c) OpenStreetMap contributors, ODbL.
@@ -80,6 +80,7 @@ def pack(towns):
 def main(argv):
     src, dst = argv[1], argv[2]
     south, west, north, east = (float(v) * 1e6 for v in argv[3:7])
+    level = argv[7] if len(argv) > 7 else "8"
     nodes, ways, towns, skipped = {}, {}, [], []
     for _, el in ET.iterparse(src):
         if el.tag == "node":
@@ -88,7 +89,7 @@ def main(argv):
             ways[el.get("id")] = [n.get("ref") for n in el.findall("nd")]
         elif el.tag == "relation":
             tags = {t.get("k"): t.get("v") for t in el.findall("tag")}
-            if tags.get("boundary") != "administrative" or tags.get("admin_level") != "8" or "name" not in tags:
+            if tags.get("boundary") != "administrative" or tags.get("admin_level") != level or "name" not in tags:
                 continue
             refs = [m.get("ref") for m in el.findall("member") if m.get("type") == "way"]
             rings = rings_of([ways[r] for r in refs]) if refs and all(r in ways for r in refs) else None
