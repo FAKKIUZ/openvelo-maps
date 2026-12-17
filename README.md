@@ -13,6 +13,7 @@ Pick your country, then your region.
 
 | Country | Regions | Updated |
 |---|---:|---|
+| [Denmark](countries/europe/denmark.md) | 1 | 2026-12-17 |
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
 | [Slovakia](countries/europe/slovakia.md) | 1 | 2026-12-17 |
