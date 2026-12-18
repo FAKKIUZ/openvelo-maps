@@ -16,6 +16,7 @@ Pick your country, then your region.
 | [Denmark](countries/europe/denmark.md) | 1 | 2026-12-17 |
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
+| [Portugal](countries/europe/portugal.md) | 1 | 2026-12-18 |
 | [Slovakia](countries/europe/slovakia.md) | 1 | 2026-12-17 |
 | [Switzerland](countries/europe/switzerland.md) | 1 | 2026-12-16 |
 
