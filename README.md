@@ -26,6 +26,7 @@ Pick your country, then your region.
 | [Slovakia](countries/europe/slovakia.md) | 1 | 2026-12-17 |
 | [Spain](countries/europe/spain.md) | 16 | 2026-12-19 |
 | [Switzerland](countries/europe/switzerland.md) | 1 | 2026-12-16 |
+| [Turkey](countries/europe/turkey.md) | 5 | 2026-12-19 |
 
 <!-- countries:end -->
 
