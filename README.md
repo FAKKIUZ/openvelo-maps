@@ -17,6 +17,7 @@ Pick your country, then your region.
 | [Belgium](countries/europe/belgium.md) | 1 | 2026-12-18 |
 | [Czech Republic](countries/europe/czech-republic.md) | 1 | 2026-12-18 |
 | [Denmark](countries/europe/denmark.md) | 1 | 2026-12-17 |
+| [Finland](countries/europe/finland.md) | 5 | 2026-12-19 |
 | [France](countries/europe/france.md) | 22 | 2026-12-19 |
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
