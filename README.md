@@ -21,8 +21,10 @@ Pick your country, then your region.
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
 | [Netherlands](countries/europe/netherlands.md) | 1 | 2026-12-18 |
+| [Poland](countries/europe/poland.md) | 16 | 2026-12-19 |
 | [Portugal](countries/europe/portugal.md) | 1 | 2026-12-18 |
 | [Slovakia](countries/europe/slovakia.md) | 1 | 2026-12-17 |
+| [Spain](countries/europe/spain.md) | 16 | 2026-12-19 |
 | [Switzerland](countries/europe/switzerland.md) | 1 | 2026-12-16 |
 
 <!-- countries:end -->
