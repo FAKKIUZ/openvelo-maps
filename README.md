@@ -30,6 +30,7 @@ Pick your country, then your region.
 | [Sweden](countries/europe/sweden.md) | 6 | 2026-12-19 |
 | [Switzerland](countries/europe/switzerland.md) | 1 | 2026-12-16 |
 | [Turkey](countries/europe/turkey.md) | 5 | 2026-12-19 |
+| [United Kingdom](countries/europe/united-kingdom.md) | 7 | 2026-12-20 |
 
 <!-- countries:end -->
 
