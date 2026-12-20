@@ -68,8 +68,27 @@ PHILIPPINES = {
     "northern-mindanao": "Northern Mindanao", "soccsksargen": "Soccsksargen", "western-visayas": "Western Visayas",
     "zamboanga-peninsula": "Zamboanga Peninsula",
 }
+INDONESIA = {
+    "aceh": "Aceh", "bali": "Bali", "bangka-belitung-islands": "Bangka Belitung Islands", "banten": "Banten",
+    "bengkulu": "Bengkulu", "central-java": "Central Java", "central-kalimantan": "Central Kalimantan",
+    "central-papua": "Central Papua", "central-sulawesi": "Central Sulawesi", "east-java": "East Java",
+    "east-kalimantan": "East Kalimantan", "east-nusa-tenggara": "East Nusa Tenggara", "gorontalo": "Gorontalo",
+    "highland-papua": "Highland Papua", "jakarta": "Jakarta", "jambi": "Jambi", "lampung": "Lampung",
+    "maluku-central": "Maluku (central)", "maluku-east": "Maluku (east)", "maluku-west": "Maluku (west)",
+    "north-kalimantan": "North Kalimantan", "north-maluku-east": "North Maluku (east)",
+    "north-maluku-west": "North Maluku (west)", "north-sulawesi": "North Sulawesi", "north-sumatra": "North Sumatra",
+    "papua-central": "Papua (central)", "papua-east": "Papua (east)", "papua-west": "Papua (west)", "riau": "Riau",
+    "riau-islands-east": "Riau Islands (east)", "riau-islands-west": "Riau Islands (west)",
+    "south-kalimantan": "South Kalimantan", "south-papua": "South Papua",
+    "south-sulawesi-north": "South Sulawesi (north)", "south-sulawesi-south": "South Sulawesi (south)",
+    "south-sumatra": "South Sumatra", "southeast-sulawesi": "Southeast Sulawesi", "southwest-papua": "Southwest Papua",
+    "west-java": "West Java", "west-kalimantan-north": "West Kalimantan (north)",
+    "west-kalimantan-south": "West Kalimantan (south)", "west-nusa-tenggara": "West Nusa Tenggara",
+    "west-papua-east": "West Papua (east)", "west-papua-west": "West Papua (west)", "west-sulawesi": "West Sulawesi",
+    "west-sumatra": "West Sumatra", "yogyakarta": "Yogyakarta",
+}
 BY_REGION = {"italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
-             "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES,
+             "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES, "indonesia": INDONESIA,
              "turkey": TURKEY, "finland": FINLAND, "sweden": SWEDEN, "norway": NORWAY, "united-kingdom": UNITED_KINGDOM,
              **{c: {c: n} for c, n in ONE_AREA.items()}}
 
