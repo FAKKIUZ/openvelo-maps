@@ -14,6 +14,7 @@ Pick your country, then your region.
 | Country | Regions | Updated |
 |---|---:|---|
 | [Brunei](countries/asia/brunei.md) | 1 | 2026-12-20 |
+| [Malaysia](countries/asia/malaysia.md) | 3 | 2026-12-20 |
 
 ### Europe
 
