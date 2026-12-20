@@ -12,12 +12,22 @@ on:
         description: Area ids from areas.tsv, separated by spaces, or "all"
         required: true
         default: lombardia
+      reuse_run:
+        description: Run id whose map and road files are kept (area artifacts, 3 days); only the areas in "redo" are built again
+        required: false
+      redo:
+        description: With reuse_run, area ids whose town file is rebuilt (TOWNS_LEVEL in the environment of make_area.sh can override the level)
+        required: false
+      towns_level:
+        description: With redo, admin_level of the towns (empty = the country default)
+        required: false
       publish:
         description: Publish if the checks pass
         type: boolean
         default: false
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: maps-release
 jobs:
@@ -68,7 +78,18 @@ jobs:
       - name: Build
         env:
           AREA: ${{ matrix.area }}
-        run: ./make_area.sh "$AREA" "$RUNNER_TEMP/out"
+          REUSE: ${{ inputs.reuse_run }}
+          REDO: ${{ inputs.redo }}
+          TOWNS_LEVEL: ${{ inputs.towns_level }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ -z "$REUSE" ]; then
+            ./make_area.sh "$AREA" "$RUNNER_TEMP/out"
+          else
+            [[ $REUSE =~ ^[0-9]+$ ]] || { echo "bad run id"; exit 1; }
+            gh run download "$REUSE" -n "area-$AREA" -D "$RUNNER_TEMP/out"
+            if grep -qwF -- "$AREA" <<< "$REDO"; then TOWNS_ONLY=1 ./make_area.sh "$AREA" "$RUNNER_TEMP/out"; fi
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: area-${{ matrix.area }}

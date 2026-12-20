@@ -15,6 +15,7 @@ echo "::group::download extract"
 curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 --connect-timeout 30 -o "$work/in.pbf" "$url"
 ls -l "$work/in.pbf"
 echo "::endgroup::"
+if [ -z "${TOWNS_ONLY:-}" ]; then
 echo "::group::map"
 time OUT="$out/$folder" tools/maps/build_map.sh "$work/in.pbf" "$id" "$s" "$w" "$n" "$e"
 echo "::endgroup::"
@@ -24,6 +25,7 @@ time "$osmosis" --rb file="$work/in.pbf" --bounding-box top="$n" left="$w" botto
 time python3 -B -I tools/gen_roads.py "$work/roads.osm" "$out/$folder/$id.ovroads"
 rm "$work/roads.osm"
 echo "::endgroup::"
+fi
 # OSM admin_level of the municipalities, per country (the level that holds the town names differs); unlisted countries get no town file
 case $folder in
   europe/italy/*|europe/switzerland/*|europe/austria/*|europe/belgium/*|europe/czech-republic/*|europe/finland/*|europe/france/*|europe/luxembourg/*|europe/slovakia/*|europe/spain/*|europe/portugal/*|europe/netherlands/*|europe/united-kingdom/*|europe/germany/*) level=8;;
@@ -31,6 +33,23 @@ case $folder in
   europe/turkey/*) level=6;;
   *) level="";;
 esac
+level="${TOWNS_LEVEL:-$level}"
+if [ -n "${TOWNS_ONLY:-}" ]; then
+  # Rebuild of the town file only: show which admin_levels hold named boundaries inside the box
+  echo "::group::admin levels in the box"
+  "$osmosis" --rb file="$work/in.pbf" --bounding-box top="$n" left="$w" bottom="$s" right="$e" \
+    --tf accept-relations boundary=administrative --used-way --used-node --wx "$work/levels.osm"
+  python3 -B -I -c 'import sys, collections, xml.etree.ElementTree as ET
+c = collections.Counter()
+for _, el in ET.iterparse(sys.argv[1]):
+    if el.tag == "relation":
+        t = {x.get("k"): x.get("v") for x in el.findall("tag")}
+        if "name" in t: c[t.get("admin_level", "?")] += 1
+        el.clear()
+print(sorted(c.items()))' "$work/levels.osm"
+  rm "$work/levels.osm"
+  echo "::endgroup::"
+fi
 if [ -n "$level" ]; then
   echo "::group::town names"
   "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
