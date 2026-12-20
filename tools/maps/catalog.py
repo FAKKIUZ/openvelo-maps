@@ -58,7 +58,18 @@ FINLAND = {'finland-south': 'Finland South', 'finland-center': 'Finland Center',
 SWEDEN = {'sweden-south': 'Sweden South', 'sweden-south-center': 'Sweden South-Center', 'sweden-center': 'Sweden Center', 'sweden-north-center': 'Sweden North-Center', 'sweden-north': 'Sweden North', 'sweden-far-north': 'Sweden Far North'}
 NORWAY = {'norway-south': 'Norway South', 'norway-west': 'Norway West', 'norway-center': 'Norway Center', 'norway-helgeland': 'Helgeland', 'norway-lofoten': 'Lofoten', 'norway-troms': 'Troms', 'norway-finnmark': 'Finnmark'}
 UNITED_KINGDOM = {'england-south': 'England South', 'wales-midlands': 'Wales and Midlands', 'england-north': 'England North', 'scotland-south': 'Scotland South', 'scotland-highlands': 'Scotland Highlands', 'scotland-north': 'Scotland North', 'northern-ireland': 'Northern Ireland'}
+MALAYSIA = {"malaysia-peninsular": "Peninsular Malaysia", "malaysia-sarawak": "Sarawak", "malaysia-sabah": "Sabah"}
+BRUNEI = {"brunei": "Brunei"}
+PHILIPPINES = {
+    "bangsamoro": "Bangsamoro", "bicol-region": "Bicol Region", "cagayan-valley": "Cagayan Valley", "calabarzon": "Calabarzon",
+    "caraga": "Caraga", "central-luzon": "Central Luzon", "central-visayas": "Central Visayas", "cordillera": "Cordillera",
+    "davao-region": "Davao Region", "eastern-visayas": "Eastern Visayas", "ilocos-region": "Ilocos Region",
+    "metro-manila": "Metro Manila", "mimaropa": "Mimaropa", "negros-island-region": "Negros Island Region",
+    "northern-mindanao": "Northern Mindanao", "soccsksargen": "Soccsksargen", "western-visayas": "Western Visayas",
+    "zamboanga-peninsula": "Zamboanga Peninsula",
+}
 BY_REGION = {"italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
+             "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES,
              "turkey": TURKEY, "finland": FINLAND, "sweden": SWEDEN, "norway": NORWAY, "united-kingdom": UNITED_KINGDOM,
              **{c: {c: n} for c, n in ONE_AREA.items()}}
 
@@ -82,19 +93,20 @@ def build(root, tag, date):
         regions.append({"id": d.name, "name": name, "path": rel,
                         "files": [entry(d / f"{d.name}.{k}") for k in KINDS]})
 
-    europe = root / "europe"
-    if not europe.is_dir():
-        sys.exit(f"missing folder: {europe}")
-    for c in sorted(p for p in europe.iterdir() if p.is_dir()):
-        if c.name in COUNTRIES:
-            area(c, COUNTRIES[c.name])
-        elif c.name in BY_REGION:
-            for d in sorted(p for p in c.iterdir() if p.is_dir()):
-                if d.name not in BY_REGION[c.name]:
-                    sys.exit(f"unknown region folder: {d.name}")
-                area(d, BY_REGION[c.name][d.name])
-        else:
-            sys.exit(f"unknown country folder: {c.name}")
+    for continent in ("europe", "asia"):
+        base = root / continent
+        if not base.is_dir():
+            continue
+        for c in sorted(p for p in base.iterdir() if p.is_dir()):
+            if continent == "europe" and c.name in COUNTRIES:
+                area(c, COUNTRIES[c.name])
+            elif c.name in BY_REGION:
+                for d in sorted(p for p in c.iterdir() if p.is_dir()):
+                    if d.name not in BY_REGION[c.name]:
+                        sys.exit(f"unknown region folder: {d.name}")
+                    area(d, BY_REGION[c.name][d.name])
+            else:
+                sys.exit(f"unknown country folder: {c.name}")
     if not regions:
         sys.exit("no region folders")
     return {"version": 1, "date": date, "base": f"{REPO}/{tag}/",

@@ -30,7 +30,7 @@ fi
 case $folder in
   europe/italy/*|europe/switzerland/*|europe/austria/*|europe/belgium/*|europe/czech-republic/*|europe/finland/*|europe/france/*|europe/luxembourg/*|europe/slovakia/*|europe/spain/*|europe/portugal/*|europe/netherlands/*|europe/united-kingdom/*|europe/germany/*) level=8;;
   europe/denmark/*|europe/norway/*|europe/sweden/*|europe/poland/*) level=7;;
-  europe/turkey/*) level=6;;
+  europe/turkey/*|asia/malaysia/*|asia/brunei/*|asia/philippines/*) level=6;;
   *) level="";;
 esac
 level="${TOWNS_LEVEL:-$level}"
