@@ -28,6 +28,7 @@ echo "::endgroup::"
 fi
 # OSM admin_level of the municipalities, per country (the level that holds the town names differs); unlisted countries get no town file
 case $folder in
+  europe/united-kingdom/scotland-*|europe/united-kingdom/northern-ireland) level=6;;   # no level 8 there: council areas
   europe/italy/*|europe/switzerland/*|europe/austria/*|europe/belgium/*|europe/czech-republic/*|europe/finland/*|europe/france/*|europe/luxembourg/*|europe/slovakia/*|europe/spain/*|europe/portugal/*|europe/netherlands/*|europe/united-kingdom/*|europe/germany/*) level=8;;
   europe/denmark/*|europe/norway/*|europe/sweden/*|europe/poland/*) level=7;;
   europe/turkey/*|asia/malaysia/*|asia/brunei/*|asia/philippines/*) level=6;;
