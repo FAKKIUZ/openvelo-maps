@@ -9,6 +9,12 @@ Offline maps for [OpenVelo](https://github.com/FAKKIUZ/openvelo), an open source
 Pick your country, then your region.
 
 <!-- countries:start -->
+### Asia
+
+| Country | Regions | Updated |
+|---|---:|---|
+| [Brunei](countries/asia/brunei.md) | 1 | 2026-12-20 |
+
 ### Europe
 
 | Country | Regions | Updated |
