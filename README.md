@@ -28,6 +28,7 @@ Pick your country, then your region.
 | [Denmark](countries/europe/denmark.md) | 1 | 2026-12-17 |
 | [Finland](countries/europe/finland.md) | 5 | 2026-12-19 |
 | [France](countries/europe/france.md) | 22 | 2026-12-19 |
+| [Ireland](countries/europe/ireland.md) | 1 | 2026-12-21 |
 | [Italy](countries/europe/italy.md) | 20 | 2026-12-16 |
 | [Luxembourg](countries/europe/luxembourg.md) | 1 | 2026-12-17 |
 | [Netherlands](countries/europe/netherlands.md) | 1 | 2026-12-18 |
