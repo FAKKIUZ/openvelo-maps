@@ -16,7 +16,7 @@ Pick your country, then your region.
 | [Brunei](countries/asia/brunei.md) | 1 | 2026-12-21 |
 | [Indonesia](countries/asia/indonesia.md) | 47 | 2026-12-21 |
 | [Malaysia](countries/asia/malaysia.md) | 3 | 2026-12-20 |
-| [Philippines](countries/asia/philippines.md) | 18 | 2026-12-20 |
+| [Philippines](countries/asia/philippines.md) | 18 | 2026-12-21 |
 
 ### Europe
 
