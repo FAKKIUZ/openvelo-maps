@@ -10,7 +10,7 @@ import datetime, hashlib, json, pathlib, re, sys
 REPO = "https://github.com/FAKKIUZ/openvelo-maps/releases/download"
 # countries small enough (under about 300 MB) to be one map: europe/<id>/<id>.map
 COUNTRIES = {
-    "albania": "Albania", "andorra": "Andorra", "cyprus": "Cipro", "estonia": "Estonia", "kosovo": "Kosovo",
+    "albania": "Albania", "cyprus": "Cipro", "estonia": "Estonia", "kosovo": "Kosovo",
     "latvia": "Lettonia", "liechtenstein": "Liechtenstein", "malta": "Malta",
     "moldova": "Moldavia", "montenegro": "Montenegro", "north-macedonia": "Macedonia del Nord", "slovenia": "Slovenia",
 }
@@ -26,6 +26,7 @@ SWISS = {"switzerland": "Switzerland"}
 # countries published in regions: europe/<country>/<region>/<region>.map
 # countries published as one area: europe/<id>/<id>/<id>.map (like Switzerland)
 ONE_AREA = {
+    "andorra": "Andorra", "ireland": "Irlanda",
     "austria": "Austria", "belgium": "Belgio", "czech-republic": "Cechia", "denmark": "Danimarca", 
     "luxembourg": "Lussemburgo", "netherlands": "Paesi Bassi", "portugal": "Portogallo",
     "slovakia": "Slovacchia", 
@@ -87,8 +88,22 @@ INDONESIA = {
     "west-papua-east": "West Papua (east)", "west-papua-west": "West Papua (west)", "west-sulawesi": "West Sulawesi",
     "west-sumatra": "West Sumatra", "yogyakarta": "Yogyakarta",
 }
+GERMANY = {
+    "germany-south-west": "Germania south west",
+    "germany-south-center": "Germania south center",
+    "germany-south-east": "Germania south east",
+    "germany-mid-south-west": "Germania mid south west",
+    "germany-mid-south-center": "Germania mid south center",
+    "germany-mid-south-east": "Germania mid south east",
+    "germany-mid-north-west": "Germania mid north west",
+    "germany-mid-north-center": "Germania mid north center",
+    "germany-mid-north-east": "Germania mid north east",
+    "germany-north-west": "Germania north west",
+    "germany-north-center": "Germania north center",
+    "germany-north-east": "Germania north east",
+}
 BY_REGION = {"italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
-             "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES, "indonesia": INDONESIA,
+             "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES, "indonesia": INDONESIA, "germany": GERMANY,
              "turkey": TURKEY, "finland": FINLAND, "sweden": SWEDEN, "norway": NORWAY, "united-kingdom": UNITED_KINGDOM,
              **{c: {c: n} for c, n in ONE_AREA.items()}}
 
