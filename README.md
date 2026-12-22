@@ -44,6 +44,12 @@ Pick your country, then your region.
 | [Turkey](countries/europe/turkey.md) | 5 | 2026-12-19 |
 | [United Kingdom](countries/europe/united-kingdom.md) | 7 | 2026-12-20 |
 
+### North America
+
+| Country | Regions | Updated |
+|---|---:|---|
+| [Mexico](countries/north-america/mexico.md) | 37 | 2026-12-22 |
+
 <!-- countries:end -->
 
 More countries will be added. Missing yours? You can [build it on your PC](#build-on-your-pc).
