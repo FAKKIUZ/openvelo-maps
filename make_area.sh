@@ -33,7 +33,8 @@ case $folder in
   europe/ireland/*) level=8;;   # municipal districts
   europe/italy/*|europe/switzerland/*|europe/austria/*|europe/belgium/*|europe/czech-republic/*|europe/finland/*|europe/france/*|europe/luxembourg/*|europe/slovakia/*|europe/spain/*|europe/portugal/*|europe/netherlands/*|europe/united-kingdom/*|europe/germany/*) level=8;;
   europe/denmark/*|europe/norway/*|europe/sweden/*|europe/poland/*) level=7;;
-  europe/turkey/*|asia/malaysia/*|asia/brunei/*|asia/philippines/*|asia/indonesia/*) level=6;;
+  europe/turkey/*|asia/malaysia/*|asia/brunei/*|asia/philippines/*|asia/indonesia/*|north-america/mexico/*) level=6;;
+  north-america/canada-west/*|north-america/canada-east/*) level=8;;
   *) level="";;
 esac
 level="${TOWNS_LEVEL:-$level}"
