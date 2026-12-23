@@ -48,6 +48,7 @@ Pick your country, then your region.
 
 | Country | Regions | Updated |
 |---|---:|---|
+| [Canada East](countries/north-america/canada-east.md) | 23 | 2026-12-23 |
 | [Mexico](countries/north-america/mexico.md) | 37 | 2026-12-22 |
 
 <!-- countries:end -->
