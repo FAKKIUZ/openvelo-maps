@@ -106,7 +106,6 @@ CANADA_EAST = {
     "new-brunswick-arhaio": "New Brunswick 46.4N 66.2W",
     "newfoundland-and-labrador-arlajh": "Newfoundland and Labrador 48.4N 56.0W",
     "newfoundland-and-labrador-arsajh": "Newfoundland and Labrador 52.1N 57.2W",
-    "newfoundland-and-labrador-arwais": "Newfoundland and Labrador 53.1N 63.5W",
     "nova-scotia-arfait": "Nova Scotia 45.4N 62.9W",
     "ontario-arbahm": "Ontario 43.1N 81.2W",
     "ontario-ardaht": "Ontario 45.1N 76.9W",
