@@ -159,7 +159,6 @@ CANADA_WEST = {
     "northwest-territories-aswaec": "Northwest Territories 66.1N 122.8W",
     "northwest-territories-aswaes": "Northwest Territories 65.6N 115.0W",
     "northwest-territories-asyadl": "Northwest Territories 68.0N 132.0W",
-    "northwest-territories-atbafa": "Northwest Territories 68.6N 112.8W",
     "saskatchewan-arqafk": "Saskatchewan 51.0N 107.8W",
     "saskatchewan-arqaft": "Saskatchewan 51.0N 103.4W",
     "saskatchewan-arxafk": "Saskatchewan 55.0N 107.9W",
