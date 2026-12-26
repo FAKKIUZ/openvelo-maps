@@ -1,0 +1,45 @@
+name: Place points
+# One-off helper to cut zones: downloads each region extract once and keeps only the coordinates of its places.
+on:
+  workflow_dispatch:
+    inputs:
+      extracts:
+        description: Extract paths under download.openstreetmap.fr/extracts, separated by spaces
+        required: true
+        default: north-america/us-west north-america/us-midwest north-america/us-northeast north-america/us-south
+permissions:
+  contents: read
+jobs:
+  places:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Get Osmosis 0.49.2
+        run: |
+          mkdir -p "$RUNNER_TEMP/osmosis"
+          curl -fsSL --retry 5 -o "$RUNNER_TEMP/osmosis.tar" https://github.com/openstreetmap/osmosis/releases/download/0.49.2/osmosis-0.49.2.tar
+          echo "2a23a7bf7499a0727ae6987cf66fcafc03b37379dc02177c730f352bd67a0b97  $RUNNER_TEMP/osmosis.tar" | sha256sum -c
+          tar -xf "$RUNNER_TEMP/osmosis.tar" -C "$RUNNER_TEMP/osmosis"
+          bin=$(find "$RUNNER_TEMP/osmosis" -path '*/bin/osmosis' -type f | head -1)
+          chmod +x "$bin"
+          echo "OSMOSIS=$bin" >> "$GITHUB_ENV"
+      - name: Extract the places
+        env:
+          EXTRACTS: ${{ inputs.extracts }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/out"
+          for p in $EXTRACTS; do
+            [[ $p =~ ^[a-z_-]+(/[a-z_-]+)+$ ]] || { echo "bad path $p"; exit 1; }
+            n=${p##*/}
+            curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 -o "$RUNNER_TEMP/in.pbf" "https://download.openstreetmap.fr/extracts/$p-latest.osm.pbf"
+            JAVACMD_OPTIONS=-Xmx8g "$OSMOSIS" -q --rb file="$RUNNER_TEMP/in.pbf" --tf accept-nodes 'place=*' --tf reject-ways --tf reject-relations --wx "$RUNNER_TEMP/p.osm"
+            echo "$n $(stat -c %s "$RUNNER_TEMP/in.pbf")" >> "$RUNNER_TEMP/out/sizes.txt"
+            grep -oE 'lat="[^"]+" lon="[^"]+"' "$RUNNER_TEMP/p.osm" | awk -F'"' '{print $2, $4}' > "$RUNNER_TEMP/out/$n.txt"
+            wc -l "$RUNNER_TEMP/out/$n.txt"
+            rm "$RUNNER_TEMP/in.pbf" "$RUNNER_TEMP/p.osm"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: places
+          path: ${{ runner.temp }}/out
+          retention-days: 7
