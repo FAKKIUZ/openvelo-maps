@@ -53,6 +53,7 @@ Pick your country, then your region.
 | [Mexico](countries/north-america/mexico.md) | 37 | 2026-12-22 |
 | [Us Midwest](countries/north-america/us-midwest.md) | 3 | 2026-12-26 |
 | [Us Northeast](countries/north-america/us-northeast.md) | 2 | 2026-12-26 |
+| [Us South](countries/north-america/us-south.md) | 12 | 2026-12-26 |
 | [Us West](countries/north-america/us-west.md) | 6 | 2026-12-26 |
 
 <!-- countries:end -->
