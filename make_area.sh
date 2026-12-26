@@ -64,7 +64,9 @@ print(sorted(c.items()))' "$work/levels.osm"
 fi
 if [ -n "$level" ]; then
   echo "::group::town names"
-  "$osmosis" --rb file="$full" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
+  admin=${full%-latest.osm.pbf}.admin8.pbf     # the workflow filters a shared region file once
+  [ "$level" = 8 ] && [ -f "$admin" ] || admin=$full
+  "$osmosis" --rb file="$admin" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
     --used-way --used-node --wx "$work/towns.osm"
   time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/$folder/$id.ovtowns" "$s" "$w" "$n" "$e" "$level"
   echo "::endgroup::"
