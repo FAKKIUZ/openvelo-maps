@@ -204,7 +204,39 @@ MEXICO = {
     "yucatan-apjagx": "Yucatan 20.8N 88.9W",
     "zacatecas-apmafv": "Zacatecas 23.1N 102.4W",
 }
-BY_REGION = {"italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
+US_WEST = {
+    "california-jvgls": "California 34.7N 116.0W",
+    "california-jvrbd": "California 34.9N 119.9W",
+    "california-kfbzd": "California 39.5N 123.1W",
+    "california-kfcam": "California 39.5N 119.5W",
+    "colorado-kegxi": "Colorado 39.0N 107.3W",
+    "colorado-kegyr": "Colorado 39.0N 103.8W",
+}
+US_MIDWEST = {
+    "illinois-kfslk": "Illinois 39.8N 89.5W",
+    "michigan-kmwxh": "Michigan 43.2N 85.0W",
+    "michigan-ktfyx": "Michigan 46.4N 86.8W",
+}
+US_NORTHEAST = {
+    "new-york-klwlh": "New York 42.8N 73.9W",
+    "new-york-kmrrq": "New York 43.2N 77.8W",
+}
+US_SOUTH = {
+    "florida-jdqyx": "Florida 26.1N 82.4W",
+    "florida-jgyev": "Florida 27.7N 81.0W",
+    "florida-jkkrg": "Florida 29.4N 84.8W",
+    "georgia-jrelb": "Georgia 32.7N 83.2W",
+    "north-carolina-jwmyj": "North Carolina 35.2N 79.9W",
+    "texas-jhiqb": "Texas 27.9N 95.8W",
+    "texas-jizef": "Texas 28.7N 99.8W",
+    "texas-jmazp": "Texas 30.1N 103.8W",
+    "texas-jpsza": "Texas 31.9N 95.7W",
+    "texas-jtqal": "Texas 33.9N 104.4W",
+    "texas-jtqcd": "Texas 33.9N 100.0W",
+    "virginia-kcasz": "Virginia 37.9N 79.4W",
+}
+BY_REGION = {"us-west": US_WEST, "us-midwest": US_MIDWEST, "us-northeast": US_NORTHEAST, "us-south": US_SOUTH, 
+             "italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
              "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES, "indonesia": INDONESIA, "canada-west": CANADA_WEST, "canada-east": CANADA_EAST, "mexico": MEXICO, "germany": GERMANY,
              "turkey": TURKEY, "finland": FINLAND, "sweden": SWEDEN, "norway": NORWAY, "united-kingdom": UNITED_KINGDOM,
              **{c: {c: n} for c, n in ONE_AREA.items()}}
