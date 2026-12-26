@@ -3,7 +3,7 @@
 
 [All countries](../../README.md#download-a-map) · [How to install](../../README.md#install)
 
-2 regions, built from data of 2026-12-26. Download all the files of your region:
+7 regions, built from data of 2026-12-26. Download all the files of your region:
 
 - **Map** (`.map`): what you see on the screen
 - **Roads** (`.ovroads`): the road network, used to guide you back to your route
@@ -13,7 +13,12 @@ Click a size to download that file.
 
 | Region | Map | Roads | Towns | Total |
 |---|---:|---:|---:|---:|
-| **New York 42.8N 73.9W** | [106 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-klwlh.map) | [116 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-klwlh.ovroads) | [0.2 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-klwlh.ovtowns) | 222 MB |
-| **New York 43.2N 77.8W** | [50 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-kmrrq.map) | [48 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-kmrrq.ovroads) | [0.1 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-66/new-york-kmrrq.ovtowns) | 98 MB |
+| **Northeast 40.5N 75.9W** | [101 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khdxw.map) | [123 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khdxw.ovroads) | [1.0 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khdxw.ovtowns) | 224 MB |
+| **Northeast 40.6N 72.4W** | [242 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khoqe.map) | [282 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khoqe.ovroads) | [1.0 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-khoqe.ovtowns) | 525 MB |
+| **Northeast 41.0N 78.8W** | [86 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-kienc.map) | [83 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-kienc.ovroads) | [1.0 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-kienc.ovtowns) | 170 MB |
+| **Northeast 43.6N 70.2W** | [131 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-knnck.map) | [146 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-knnck.ovroads) | [0.7 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-knnck.ovtowns) | 277 MB |
+| **Northeast 46.2N 70.2W** | [30 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-ksvok.map) | [17 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-ksvok.ovroads) | [0.2 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/area-ksvok.ovtowns) | 47 MB |
+| **New York 42.8N 73.9W** | [106 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-klwlh.map) | [116 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-klwlh.ovroads) | [0.2 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-klwlh.ovtowns) | 222 MB |
+| **New York 43.2N 77.8W** | [50 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-kmrrq.map) | [48 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-kmrrq.ovroads) | [0.1 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/north-america-us-northeast-71/new-york-kmrrq.ovtowns) | 98 MB |
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/).
