@@ -12,8 +12,16 @@ mkdir -p "$out/$folder"
 osmosis=$OSMOSIS_HOME/bin/osmosis
 export JAVACMD_OPTIONS="${JAVACMD_OPTIONS:--Xmx10g}"
 echo "::group::download extract"
-curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 --connect-timeout 30 -o "$work/in.pbf" "$url"
-ls -l "$work/in.pbf"
+full=${SRC_DIR:-}/${url##*/}
+if [ -n "${SRC_DIR:-}" ] && [ -f "$full" ]; then
+  # a region file shared by many areas, fetched once by the workflow: map and roads work on a crop of the box
+  time "$osmosis" --rb file="$full" --bounding-box top="$n" left="$w" bottom="$s" right="$e" completeWays=yes --wb file="$work/in.pbf"
+else
+  curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 --connect-timeout 30 -o "$work/in.pbf" "$url"
+  full=$work/in.pbf
+fi
+ls -l "$full" "$work/in.pbf"
+df -h "$work"
 echo "::endgroup::"
 if [ -z "${TOWNS_ONLY:-}" ]; then
 echo "::group::map"
@@ -56,7 +64,7 @@ print(sorted(c.items()))' "$work/levels.osm"
 fi
 if [ -n "$level" ]; then
   echo "::group::town names"
-  "$osmosis" --rb file="$work/in.pbf" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
+  "$osmosis" --rb file="$full" --tf accept-relations boundary=administrative --tf accept-relations admin_level=$level \
     --used-way --used-node --wx "$work/towns.osm"
   time python3 -B -I tools/ovtowns.py "$work/towns.osm" "$out/$folder/$id.ovtowns" "$s" "$w" "$n" "$e" "$level"
   echo "::endgroup::"

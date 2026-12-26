@@ -35,6 +35,7 @@ jobs:
     runs-on: ubuntu-24.04
     outputs:
       areas: ${{ steps.list.outputs.areas }}
+      sources: ${{ steps.list.outputs.sources }}
     steps:
       - uses: actions/checkout@v4
       - id: list
@@ -48,8 +49,33 @@ jobs:
           [ "$AREAS" = all ] && want=$known || want=$(tr -s ' ' '\n' <<< "$AREAS" | grep .)
           for a in $want; do grep -qxF -- "$a" <<< "$known" || { echo "unknown area: $a"; exit 1; }; done
           echo "areas=$(jq -Rcn '[inputs]' <<< "$want")" >> "$GITHUB_OUTPUT"
-  build:
+          # region files that hold many areas: fetched once by the "source" job, not once per area
+          sources=$(awk -F'\t' -v c="$COUNTRY/" -v want=" $(echo $want) " '$1 !~ /^#/ && index($1, c) == 1 && index(want, " " substr($1, length(c) + 1) " ") && $2 ~ /\/us-(west|midwest|northeast|south)-latest\.osm\.pbf$/ { print $2 }' areas.tsv | sort -u | tr '\n' ' ')
+          [ -z "${{ inputs.reuse_run }}" ] || sources=""
+          echo "sources=$sources" >> "$GITHUB_OUTPUT"
+  source:
     needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Get the shared region files
+        env:
+          SOURCES: ${{ needs.plan.outputs.sources }}
+        run: |
+          mkdir -p "$RUNNER_TEMP/src"
+          for u in $SOURCES; do
+            curl -fsSL --retry 8 --retry-all-errors --retry-delay 45 --connect-timeout 30 -o "$RUNNER_TEMP/src/${u##*/}" "$u"
+          done
+          ls -l "$RUNNER_TEMP/src"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: source
+          path: ${{ runner.temp }}/src
+          if-no-files-found: ignore
+          retention-days: 1
+          compression-level: 0
+  build:
+    needs: [plan, source]
     runs-on: ubuntu-24.04
     timeout-minutes: 350
     strategy:
@@ -75,8 +101,15 @@ jobs:
           bin=$(find "$RUNNER_TEMP/osmosis" -path '*/bin/osmosis' -type f | head -1)
           chmod +x "$bin"
           echo "OSMOSIS_HOME=$(dirname "$(dirname "$bin")")" >> "$GITHUB_ENV"
+      - name: Get the shared region files
+        if: needs.plan.outputs.sources != ''
+        uses: actions/download-artifact@v4
+        with:
+          name: source
+          path: ${{ runner.temp }}/src
       - name: Build
         env:
+          SRC_DIR: ${{ runner.temp }}/src
           AREA: ${{ matrix.area }}
           REUSE: ${{ inputs.reuse_run }}
           REDO: ${{ inputs.redo }}
