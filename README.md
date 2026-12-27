@@ -60,7 +60,7 @@ Pick your country, then your region.
 
 | Country | Regions | Updated |
 |---|---:|---|
-| [Australia](countries/oceania/australia.md) | 3 | 2026-12-27 |
+| [Australia](countries/oceania/australia.md) | 55 | 2026-12-27 |
 
 <!-- countries:end -->
 
