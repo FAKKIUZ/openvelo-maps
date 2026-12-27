@@ -51,7 +51,7 @@ Pick your country, then your region.
 | [Canada East](countries/north-america/canada-east.md) | 23 | 2026-12-23 |
 | [Canada West](countries/north-america/canada-west.md) | 36 | 2026-12-25 |
 | [Mexico](countries/north-america/mexico.md) | 37 | 2026-12-22 |
-| [Us Midwest](countries/north-america/us-midwest.md) | 3 | 2026-12-26 |
+| [Us Midwest](countries/north-america/us-midwest.md) | 16 | 2026-12-27 |
 | [Us Northeast](countries/north-america/us-northeast.md) | 7 | 2026-12-26 |
 | [Us South](countries/north-america/us-south.md) | 12 | 2026-12-26 |
 | [Us West](countries/north-america/us-west.md) | 25 | 2026-12-27 |
