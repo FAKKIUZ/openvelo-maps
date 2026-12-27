@@ -295,7 +295,6 @@ AUSTRALIA = {
     "new-south-wales-esboi": "New South Wales 30.5S 152.1E",
     "northern-territory-fetky": "Northern Territory 24.2S 131.2E",
     "northern-territory-fetmr": "Northern Territory 24.2S 135.8E",
-    "northern-territory-fmnup": "Northern Territory 20.5S 131.6E",
     "northern-territory-fmnwf": "Northern Territory 20.4S 135.8E",
     "northern-territory-fuiea": "Northern Territory 16.6S 131.2E",
     "northern-territory-fuift": "Northern Territory 16.7S 135.7E",
