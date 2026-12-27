@@ -56,6 +56,12 @@ Pick your country, then your region.
 | [Us South](countries/north-america/us-south.md) | 24 | 2026-12-27 |
 | [Us West](countries/north-america/us-west.md) | 25 | 2026-12-27 |
 
+### Oceania
+
+| Country | Regions | Updated |
+|---|---:|---|
+| [Australia](countries/oceania/australia.md) | 3 | 2026-12-27 |
+
 <!-- countries:end -->
 
 More countries will be added. Missing yours? You can [build it on your PC](#build-on-your-pc).
