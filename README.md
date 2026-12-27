@@ -54,7 +54,7 @@ Pick your country, then your region.
 | [Us Midwest](countries/north-america/us-midwest.md) | 3 | 2026-12-26 |
 | [Us Northeast](countries/north-america/us-northeast.md) | 7 | 2026-12-26 |
 | [Us South](countries/north-america/us-south.md) | 12 | 2026-12-26 |
-| [Us West](countries/north-america/us-west.md) | 6 | 2026-12-26 |
+| [Us West](countries/north-america/us-west.md) | 25 | 2026-12-27 |
 
 <!-- countries:end -->
 
