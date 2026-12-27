@@ -61,6 +61,7 @@ Pick your country, then your region.
 | Country | Regions | Updated |
 |---|---:|---|
 | [Australia](countries/oceania/australia.md) | 55 | 2026-12-27 |
+| [Pacific](countries/oceania/pacific.md) | 17 | 2026-12-27 |
 
 <!-- countries:end -->
 
