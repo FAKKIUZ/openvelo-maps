@@ -332,7 +332,6 @@ AUSTRALIA = {
     "western-australia-evswo": "Western Australia 28.6S 115.5E",
     "western-australia-ewdpa": "Western Australia 28.5S 119.5E",
     "western-australia-ezkwca": "Western Australia 28.0S 123.8E",
-    "western-australia-ezkwcb": "Western Australia 25.7S 123.8E",
     "western-australia-faaxh": "Western Australia 26.6S 128.5E",
     "western-australia-fblzh": "Western Australia 25.8S 115.0E",
     "western-australia-fbmbb": "Western Australia 25.8S 119.6E",
