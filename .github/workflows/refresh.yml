@@ -38,7 +38,7 @@ jobs:
           [[ $m =~ ^([1-9]|1[0-2])$ ]] || { echo "bad month"; exit 1; }
           case $((m % 3)) in
             1) continents="europe" ;;
-            2) continents="asia australia-oceania" ;;
+            2) continents="asia oceania" ;;
             0) continents="north-america central-america south-america africa" ;;
           esac
           gh release download index -p index.json -D "$RUNNER_TEMP"
