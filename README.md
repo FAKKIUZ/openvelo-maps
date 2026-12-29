@@ -22,6 +22,7 @@ Pick your country, then your region.
 
 | Country | Regions | Updated |
 |---|---:|---|
+| [Caribbean](countries/central-america/caribbean.md) | 10 | 2026-12-29 |
 | [Mainland](countries/central-america/mainland.md) | 5 | 2026-12-29 |
 
 ### Europe
