@@ -18,6 +18,12 @@ Pick your country, then your region.
 | [Malaysia](countries/asia/malaysia.md) | 3 | 2026-12-20 |
 | [Philippines](countries/asia/philippines.md) | 18 | 2026-12-21 |
 
+### Central America
+
+| Country | Regions | Updated |
+|---|---:|---|
+| [Mainland](countries/central-america/mainland.md) | 5 | 2026-12-29 |
+
 ### Europe
 
 | Country | Regions | Updated |
