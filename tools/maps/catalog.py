@@ -360,7 +360,26 @@ PACIFIC = {
     "pac-png-guiuv": "Papua New Guinea 4.0S 152.5E",
     "pac-png-grbrf": "Papua New Guinea 5.6S 157.2E",
 }
-BY_REGION = {"pacific": PACIFIC, "australia": AUSTRALIA, "us-west": US_WEST, "us-midwest": US_MIDWEST, "us-northeast": US_NORTHEAST, "us-south": US_SOUTH, 
+MAINLAND = {
+    "ca-costa-rica": "Costa Rica",
+    "ca-el-salvador": "El Salvador",
+    "ca-honduras": "Honduras",
+    "ca-nicaragua": "Nicaragua",
+    "ca-panama": "Panama",
+}
+CARIBBEAN = {
+    "carib-jamaica": "Jamaica",
+    "carib-haiti": "Haiti",
+    "carib-dominican-republic": "Dominican Republic",
+    "carib-puerto-rico": "Puerto Rico",
+    "carib-trinidad-and-tobago": "Trinidad and Tobago",
+    "carib-bahamas": "Bahamas (Nassau and Grand Bahama)",
+    "carib-barbados": "Barbados",
+    "carib-guadeloupe": "Guadeloupe",
+    "carib-martinique": "Martinique",
+    "carib-curacao": "Curacao",
+}
+BY_REGION = {"caribbean": CARIBBEAN, "mainland": MAINLAND, "pacific": PACIFIC, "australia": AUSTRALIA, "us-west": US_WEST, "us-midwest": US_MIDWEST, "us-northeast": US_NORTHEAST, "us-south": US_SOUTH, 
              "italy": REGIONS, "switzerland": SWISS, "france": FRANCE, "spain": SPAIN, "poland": POLAND,
              "malaysia": MALAYSIA, "brunei": BRUNEI, "philippines": PHILIPPINES, "indonesia": INDONESIA, "canada-west": CANADA_WEST, "canada-east": CANADA_EAST, "mexico": MEXICO, "germany": GERMANY,
              "turkey": TURKEY, "finland": FINLAND, "sweden": SWEDEN, "norway": NORWAY, "united-kingdom": UNITED_KINGDOM,
@@ -386,7 +405,7 @@ def build(root, tag, date):
         regions.append({"id": d.name, "name": name, "path": rel,
                         "files": [entry(d / f"{d.name}.{k}") for k in KINDS]})
 
-    for continent in ("europe", "asia", "north-america", "oceania"):
+    for continent in ("europe", "asia", "north-america", "central-america", "oceania"):
         base = root / continent
         if not base.is_dir():
             continue

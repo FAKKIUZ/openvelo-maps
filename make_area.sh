@@ -43,6 +43,9 @@ case $folder in
   europe/denmark/*|europe/norway/*|europe/sweden/*|europe/poland/*) level=7;;
   europe/turkey/*|asia/malaysia/*|asia/brunei/*|asia/philippines/*|asia/indonesia/*|north-america/mexico/*|oceania/australia/*|oceania/pacific/*) level=6;;
   north-america/canada-west/*|north-america/canada-east/*|north-america/us-*) level=8;;
+  central-america/*/carib-trinidad-and-tobago) level=4;;
+  central-america/*/ca-costa-rica|central-america/*/ca-el-salvador|central-america/*/ca-honduras|central-america/*/ca-nicaragua|central-america/*/ca-panama|central-america/*/carib-jamaica|central-america/*/carib-dominican-republic|central-america/*/carib-puerto-rico|central-america/*/carib-barbados) level=6;;
+  central-america/*/carib-haiti|central-america/*/carib-bahamas|central-america/*/carib-guadeloupe|central-america/*/carib-martinique|central-america/*/carib-curacao) level=8;;
   *) level="";;
 esac
 level="${TOWNS_LEVEL:-$level}"
