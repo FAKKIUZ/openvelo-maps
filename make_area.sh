@@ -46,6 +46,9 @@ case $folder in
   central-america/*/carib-trinidad-and-tobago) level=4;;
   central-america/*/ca-costa-rica|central-america/*/ca-el-salvador|central-america/*/ca-honduras|central-america/*/ca-nicaragua|central-america/*/ca-panama|central-america/*/carib-jamaica|central-america/*/carib-dominican-republic|central-america/*/carib-puerto-rico|central-america/*/carib-barbados) level=6;;
   central-america/*/carib-haiti|central-america/*/carib-bahamas|central-america/*/carib-guadeloupe|central-america/*/carib-martinique|central-america/*/carib-curacao) level=8;;
+  south-america/argentina/*) level=5;;   # departments
+  south-america/venezuela/*|south-america/guianas/sa-guyana-*|south-america/guianas/sa-suriname-*) level=6;;
+  south-america/*) level=8;;
   *) level="";;
 esac
 level="${TOWNS_LEVEL:-$level}"

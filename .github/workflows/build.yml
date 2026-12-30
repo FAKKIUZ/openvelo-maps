@@ -50,7 +50,7 @@ jobs:
           for a in $want; do grep -qxF -- "$a" <<< "$known" || { echo "unknown area: $a"; exit 1; }; done
           echo "areas=$(jq -Rcn '[inputs]' <<< "$want")" >> "$GITHUB_OUTPUT"
           # region files that hold many areas: fetched once by the "source" job, not once per area
-          sources=$(awk -F'\t' -v c="$COUNTRY/" -v want=" $(echo $want) " '$1 !~ /^#/ && index($1, c) == 1 && index(want, " " substr($1, length(c) + 1) " ") && $2 ~ /\/us-(west|midwest|northeast|south)-latest\.osm\.pbf$/ { print $2 }' areas.tsv | sort -u | tr '\n' ' ')
+          sources=$(awk -F'\t' -v c="$COUNTRY/" -v want=" $(echo $want) " '$1 !~ /^#/ && index($1, c) == 1 && index(want, " " substr($1, length(c) + 1) " ") && $2 ~ /\/(us-(west|midwest|northeast|south)|brazil\/(central-west|north|northeast|south|southeast))-latest\.osm\.pbf$/ { print $2 }' areas.tsv | sort -u | tr '\n' ' ')
           [ -z "${{ inputs.reuse_run }}" ] || sources=""
           echo "sources=$sources" >> "$GITHUB_OUTPUT"
   source:

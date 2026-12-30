@@ -13,7 +13,7 @@ MAGIC = {".map": b"mapsforge binary OSM", ".ovroads": b"OVRD\x01\x00", ".ovtowns
 FLOOR = {".map": 500_000, ".ovroads": 200_000, ".ovtowns": 5_000}
 MIN_OF_BEFORE = 0.7             # a file this much smaller than last time is a broken build
 # the far north and the outback have almost no municipal boundaries: a town file with few or no towns is expected there
-NO_TOWNS_FLOOR = ("yukon-", "northwest-territories-", "northern-territory-", "western-australia-", "pac-", "carib-")
+NO_TOWNS_FLOOR = ("yukon-", "northwest-territories-", "northern-territory-", "western-australia-", "pac-", "carib-", "sa-")
 
 
 def check(root, previous):
