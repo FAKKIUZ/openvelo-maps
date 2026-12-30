@@ -74,6 +74,7 @@ Pick your country, then your region.
 
 | Country | Regions | Updated |
 |---|---:|---|
+| [Guianas](countries/south-america/guianas.md) | 4 | 2026-12-30 |
 | [Paraguay](countries/south-america/paraguay.md) | 4 | 2026-12-30 |
 
 <!-- countries:end -->
