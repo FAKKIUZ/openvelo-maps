@@ -75,6 +75,7 @@ Pick your country, then your region.
 | Country | Regions | Updated |
 |---|---:|---|
 | [Argentina](countries/south-america/argentina.md) | 37 | 2026-12-30 |
+| [Brazil North](countries/south-america/brazil-north.md) | 50 | 2026-12-30 |
 | [Brazil South](countries/south-america/brazil-south.md) | 17 | 2026-12-30 |
 | [Chile](countries/south-america/chile.md) | 20 | 2026-12-30 |
 | [Guianas](countries/south-america/guianas.md) | 4 | 2026-12-30 |
