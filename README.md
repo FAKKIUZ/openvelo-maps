@@ -70,6 +70,12 @@ Pick your country, then your region.
 | [Australia](countries/oceania/australia.md) | 55 | 2026-12-27 |
 | [Pacific](countries/oceania/pacific.md) | 17 | 2026-12-27 |
 
+### South America
+
+| Country | Regions | Updated |
+|---|---:|---|
+| [Paraguay](countries/south-america/paraguay.md) | 4 | 2026-12-30 |
+
 <!-- countries:end -->
 
 More countries will be added. Missing yours? You can [build it on your PC](#build-on-your-pc).
