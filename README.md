@@ -79,6 +79,7 @@ Pick your country, then your region.
 | [Chile](countries/south-america/chile.md) | 20 | 2026-12-30 |
 | [Guianas](countries/south-america/guianas.md) | 4 | 2026-12-30 |
 | [Paraguay](countries/south-america/paraguay.md) | 4 | 2026-12-30 |
+| [Venezuela](countries/south-america/venezuela.md) | 9 | 2026-12-30 |
 
 <!-- countries:end -->
 
