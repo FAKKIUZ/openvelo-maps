@@ -31,7 +31,7 @@ Pick your country, then your region.
 |---|---:|---|
 | [Andorra](countries/europe/andorra.md) | 1 | 2027-01-01 |
 | [Austria](countries/europe/austria.md) | 1 | 2027-01-01 |
-| [Belgium](countries/europe/belgium.md) | 1 | 2026-12-18 |
+| [Belgium](countries/europe/belgium.md) | 1 | 2027-01-01 |
 | [Czech Republic](countries/europe/czech-republic.md) | 1 | 2026-12-18 |
 | [Denmark](countries/europe/denmark.md) | 1 | 2026-12-17 |
 | [Finland](countries/europe/finland.md) | 5 | 2026-12-19 |

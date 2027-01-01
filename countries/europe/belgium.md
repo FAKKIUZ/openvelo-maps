@@ -3,7 +3,7 @@
 
 [All countries](../../README.md#download-a-map) · [How to install](../../README.md#install)
 
-1 region, built from data of 2026-12-18. Download all the files of your region:
+1 region, built from data of 2027-01-01. Download all the files of your region:
 
 - **Map** (`.map`): what you see on the screen
 - **Roads** (`.ovroads`): the road network, used to guide you back to your route
@@ -13,6 +13,6 @@ Click a size to download that file.
 
 | Region | Map | Roads | Towns | Total |
 |---|---:|---:|---:|---:|
-| **Belgio** | [179 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-22/belgium.map) | [111 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-22/belgium.ovroads) | [1.4 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-22/belgium.ovtowns) | 291 MB |
+| **Belgio** | [180 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-94/belgium.map) | [111 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-94/belgium.ovroads) | [1.4 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-belgium-94/belgium.ovtowns) | 292 MB |
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/).
