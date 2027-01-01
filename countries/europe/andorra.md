@@ -3,7 +3,7 @@
 
 [All countries](../../README.md#download-a-map) · [How to install](../../README.md#install)
 
-1 region, built from data of 2026-12-21. Download all the files of your region:
+1 region, built from data of 2027-01-01. Download all the files of your region:
 
 - **Map** (`.map`): what you see on the screen
 - **Roads** (`.ovroads`): the road network, used to guide you back to your route
@@ -13,6 +13,6 @@ Click a size to download that file.
 
 | Region | Map | Roads | Towns | Total |
 |---|---:|---:|---:|---:|
-| **Andorra** | [1.7 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-45/andorra.map) | [1.5 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-45/andorra.ovroads) | [0.0 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-45/andorra.ovtowns) | 3.2 MB |
+| **Andorra** | [1.7 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-92/andorra.map) | [1.5 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-92/andorra.ovroads) | [0.0 MB](https://github.com/FAKKIUZ/openvelo-maps/releases/download/europe-andorra-92/andorra.ovtowns) | 3.2 MB |
 
 Map data © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), [ODbL](https://opendatacommons.org/licenses/odbl/).
